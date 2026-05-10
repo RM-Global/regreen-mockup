@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReGreen — Drop 001 · The slow fashion paper</title>
+  <meta name="description" content="Drop 001 — A finite collection against fast fashion. Organic cotton, recyclable packaging, 200 pieces only." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png" />
+  <meta property="og:image" content="../og.jpg" />
+  <meta name="twitter:image" content="../og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Inter:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap">
+  <style>
+    :root {
+      --bg-cream: #F5F1E8;
+      --bg-paper-2: #EFE9D9;
+      --paper-edge: #E8E1CE;
+      --ink: #1A1A1A;
+      --ink-soft: #2A2A2A;
+      --green-deep: #2C5F2D;
+      --green-leaf: #8BC34A;
+      --border-warm: rgb(217, 215, 208);
+      --rule-thin: 1px solid var(--ink);
+      --white: #FFFFFF;
+      --font-display: "Anton", "Impact", sans-serif;
+      --font-serif: "DM Serif Display", Georgia, serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --max-w: 1440px;
+      --gutter: clamp(20px, 4vw, 56px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-size: 16px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* masthead — newspaper header */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      padding: 14px 0 10px;
+      background: var(--bg-cream);
+    }
+    .masthead .wrap {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+    }
+    .masthead .issue {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .masthead .issue strong { color: var(--green-deep); }
+    .masthead .nameplate {
+      text-align: center;
+      display: flex; justify-content: center; align-items: center;
+      line-height: 1;
+    }
+    .masthead .nameplate img {
+      height: clamp(54px, 6.4vw, 80px);
+      width: auto;
+      display: block;
+    }
+    .masthead .tagline {
+      text-align: right;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* mini nav (sticky under masthead) */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--ink);
+      backdrop-filter: blur(8px);
+    }
+    .nav-bar .wrap {
+      display: grid; grid-template-columns: auto 1fr auto;
+      gap: 24px; align-items: center;
+      padding-top: 10px; padding-bottom: 10px;
+    }
+    .nav-bar .logo-mini { display: inline-block; }
+    .nav-bar .logo-mini img { height: 26px; width: auto; display: block; }
+    @media (max-width: 560px) { .nav-bar .logo-mini img { height: 22px; } }
+    .nav-bar nav { display: flex; gap: 26px; justify-content: center; }
+    .nav-bar nav a {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;
+    }
+    .nav-bar nav a:hover, .nav-bar nav a.active { color: var(--green-deep); }
+    .nav-bar .actions { display: flex; gap: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+    .nav-bar .cart-count {
+      background: var(--ink); color: var(--bg-cream);
+      width: 18px; height: 18px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; letter-spacing: 0; margin-left: 6px;
+    }
+
+    /* HERO — front page editorial */
+    .frontpage {
+      padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 6vw, 72px);
+      border-bottom: var(--rule-thin);
+    }
+    .frontpage .wrap { display: grid; grid-template-columns: 1.6fr 1px 1fr 1px 1.1fr; gap: 28px; }
+    .col { display: flex; flex-direction: column; }
+    .vrule { background: var(--ink); width: 1px; }
+
+    /* col 1 — main story */
+    .kicker {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--green-deep); font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .frontpage h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(44px, 5.4vw, 86px);
+      line-height: 1.02;
+      letter-spacing: -0.012em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .frontpage h1 em { font-style: italic; color: var(--green-deep); }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .lede::first-letter {
+      font-family: var(--font-serif);
+      font-size: 3.4em; float: left;
+      line-height: 0.9; padding-right: 8px;
+      color: var(--green-deep);
+    }
+    .byline {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 22px; padding-top: 14px;
+      border-top: 1px solid var(--ink-soft);
+      max-width: 52ch;
+    }
+    .byline strong { color: var(--ink); font-weight: 700; }
+
+    .cta-row {
+      display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px;
+      background: var(--ink); color: var(--bg-cream);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      border: 0; border-radius: 0;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .btn:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .btn-link {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--green-deep); border-bottom: 1px solid var(--green-deep); padding-bottom: 4px;
+    }
+    .btn-link:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* col 2 — data sidebar */
+    .sidebar-title {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink); font-weight: 700;
+      padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .data-list { display: flex; flex-direction: column; gap: 18px; }
+    .data-item .num {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 4vw, 64px);
+      line-height: 0.95;
+      color: var(--green-deep);
+      letter-spacing: -0.005em;
+    }
+    .data-item .lbl {
+      font-size: 12px; line-height: 1.45; color: var(--ink-soft);
+      margin-top: 4px; max-width: 26ch;
+    }
+    .data-item .src {
+      font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft); opacity: 0.6;
+      margin-top: 4px;
+    }
+    .pullquote {
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 1.6vw, 22px);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .pullquote::before { content: "\201C"; color: var(--green-deep); margin-right: 4px; }
+    .pullquote::after { content: "\201D"; color: var(--green-deep); }
+    .pullquote-attr {
+      font-style: normal; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft); margin-top: 10px; display: block;
+    }
+
+    /* col 3 — featured product card */
+    .feat-tag {
+      display: inline-block;
+      background: var(--ink); color: var(--bg-cream);
+      padding: 5px 10px;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .feat-img {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #2C5F2D 0%, #3a7a3b 60%, #1a3d1b 100%);
+      position: relative; overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .feat-img::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(139,195,74,0.18), transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(0,0,0,0.35), transparent 60%);
+    }
+    .feat-img .label {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--bg-cream); color: var(--ink);
+      padding: 5px 10px;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;
+      z-index: 2;
+    }
+    .feat-img .placeholder {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(245, 241, 232, 0.92);
+      color: var(--ink);
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      z-index: 2;
+    }
+    .feat-img .placeholder::before {
+      content: "Shot ·";
+      opacity: 0.5;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+    .feat-name { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; margin: 0 0 6px; color: var(--ink); }
+    .feat-name em { font-style: italic; color: var(--green-deep); }
+    .feat-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+    .feat-meta strong { color: var(--ink); font-size: 16px; font-weight: 700; }
+    .feat-stock {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green-deep); font-weight: 700;
+    }
+    .feat-cta {
+      margin-top: 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+      align-self: flex-start;
+    }
+
+    /* under-hero strip — issue summary */
+    .issue-strip {
+      background: var(--ink); color: var(--bg-cream);
+      padding: 18px 0;
+    }
+    .issue-strip .wrap {
+      display: grid; grid-template-columns: 1fr auto; gap: 32px;
+      align-items: center;
+    }
+    .issue-strip .issue-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .issue-strip .issue-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 22px;
+      background: var(--green-leaf);
+      color: var(--ink);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: background 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+    .issue-strip .issue-cta:hover { background: var(--bg-cream); transform: translateY(-1px); }
+    .issue-strip .item {
+      display: flex; flex-direction: column;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .issue-strip .item .v {
+      font-family: var(--font-display); font-size: 28px; letter-spacing: 0.02em; color: var(--green-leaf);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .issue-strip .item .l { opacity: 0.75; }
+
+    /* SECTIONS */
+    .section { padding: clamp(64px, 8vw, 110px) 0; border-bottom: var(--rule-thin); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; }
+    .section-head h2 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.005em; margin: 0;
+    }
+    .section-head h2 em { font-style: italic; color: var(--green-deep); }
+    .section-head .meta { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-deep); text-align: right; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: var(--rule-thin); border-left: var(--rule-thin); }
+    .card {
+      background: var(--white);
+      border-right: var(--rule-thin); border-bottom: var(--rule-thin);
+      transition: background 220ms ease;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { background: var(--bg-paper-2); }
+    .card-media { aspect-ratio: 1 / 1; position: relative; overflow: hidden; background: var(--bg-paper-2); }
+    .card-media .swatch { position: absolute; inset: 0; background: var(--swatch, var(--bg-paper-2)); }
+    .card-media .placeholder {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(245, 241, 232, 0.94);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      border-top: 1px solid var(--border-warm);
+      z-index: 2;
+    }
+    .card-media .placeholder::before {
+      content: "Shot ·";
+      opacity: 0.5;
+      font-weight: 500;
+      margin-right: 5px;
+    }
+    .card-media::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M22 28 L34 16 Q42 22 50 22 Q58 22 66 16 L78 28 L70 38 L66 36 V82 H34 V36 L30 38 Z' fill='%23ffffff' fill-opacity='0.18'/%3E%3C/svg%3E") center / 60% no-repeat;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card-badge { position: absolute; top: 14px; left: 14px; background: var(--ink); color: var(--bg-cream); padding: 5px 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .card-stock { position: absolute; top: 14px; right: 14px; background: var(--bg-cream); color: var(--green-deep); padding: 5px 9px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--green-deep); }
+    .card-body { padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 8px; }
+    .card-body .cat { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+    .card-body .name { font-family: var(--font-serif); font-size: 24px; margin: 0; line-height: 1.1; color: var(--ink); }
+    .card-body .name em { color: var(--green-deep); font-style: italic; }
+    .card-body .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-soft); }
+    .card-body .price { font-weight: 700; color: var(--ink); font-size: 15px; }
+    .card-body .variants { display: flex; gap: 7px; align-items: center; margin-top: 4px; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--border-warm); background: var(--c, #ccc); }
+
+    /* manifesto / values */
+    .feature {
+      padding: clamp(72px, 9vw, 110px) 0;
+      border-bottom: var(--rule-thin);
+      background: var(--bg-paper-2);
+    }
+    .feature .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+    .feature .label-col {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-soft); font-weight: 700;
+      padding-top: 6px;
+      border-top: 3px double var(--ink);
+    }
+    .feature h2 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(36px, 4.6vw, 64px); line-height: 1.05; margin: 0 0 32px;
+      letter-spacing: -0.005em;
+    }
+    .feature h2 em { font-style: italic; color: var(--green-deep); }
+    .feature p { font-size: 16px; line-height: 1.65; max-width: 60ch; color: var(--ink-soft); margin: 0 0 18px; }
+    .feature p strong { color: var(--ink); }
+
+    .manifesto-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 40px;
+      border-top: var(--rule-thin);
+    }
+    .manifesto-cell {
+      padding: 36px 28px 28px;
+      border-right: var(--rule-thin);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .manifesto-cell:last-child { border-right: 0; }
+    .manifesto-cell .num {
+      font-family: var(--font-display); color: var(--green-deep);
+      font-size: 28px; letter-spacing: 0.04em;
+    }
+    .manifesto-cell h3 { font-family: var(--font-serif); font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
+    .manifesto-cell p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+
+    /* newsletter */
+    .newsletter { background: var(--ink); color: var(--bg-cream); padding: clamp(72px, 9vw, 120px) 0; border-bottom: var(--rule-thin); }
+    .newsletter .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .newsletter h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1; margin: 0; letter-spacing: -0.005em; }
+    .newsletter h2 em { font-style: italic; color: var(--green-leaf); }
+    .newsletter form { display: flex; border: 1px solid var(--bg-cream); }
+    .newsletter input { flex: 1; background: transparent; border: 0; padding: 18px 22px; color: var(--bg-cream); font-family: inherit; font-size: 14px; outline: none; }
+    .newsletter input::placeholder { color: rgba(245, 241, 232, 0.5); }
+    .newsletter button { background: var(--bg-cream); color: var(--ink); border: 0; padding: 0 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .newsletter button:hover { background: var(--green-leaf); }
+    .newsletter .micro { font-size: 12px; opacity: 0.7; margin-top: 18px; }
+
+    /* a11y focus */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: 3px;
+    }
+
+    /* footer */
+    .footer { background: var(--bg-cream); color: var(--ink); padding: 56px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--ink); }
+    .footer h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 18px; color: var(--green-deep); }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer ul li { margin-bottom: 8px; font-size: 13px; color: var(--ink-soft); }
+    .footer ul li a:hover { color: var(--green-deep); }
+    .footer-tag { font-family: var(--font-serif); font-size: 30px; line-height: 1; margin: 8px 0 18px; }
+    .footer-tag em { color: var(--green-deep); font-style: italic; }
+    .footer-bottom { display: flex; justify-content: space-between; padding-top: 18px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+
+    /* tablet & below */
+    @media (max-width: 960px) {
+      .frontpage .wrap {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      /* mobile content priority: featured product (visual hook) → main story → data sidebar */
+      .frontpage .col:nth-child(1) { order: 2; }
+      .vrule { display: none; }
+      .frontpage .col:nth-child(5) { order: 1; }
+      .frontpage .col:nth-child(3) { order: 3; }
+      /* lede no longer justified on mobile */
+      .lede { text-align: left; hyphens: none; }
+      .lede::first-letter { font-size: 2.6em; }
+      .frontpage h1 { font-size: clamp(36px, 8vw, 56px); line-height: 1.05; }
+      .issue-strip .wrap { grid-template-columns: 1fr; gap: 24px; }
+      .issue-strip .issue-stats { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .issue-strip .issue-cta { justify-self: start; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .feature .wrap { grid-template-columns: 1fr; gap: 24px; }
+      .manifesto-grid { grid-template-columns: 1fr; }
+      .manifesto-cell { border-right: 0; border-bottom: var(--rule-thin); padding: 28px 22px; }
+      .manifesto-cell:last-child { border-bottom: 0; }
+      .newsletter .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .nav-bar nav { display: none; }
+      .nav-bar .wrap { grid-template-columns: auto 1fr auto; padding-top: 8px; padding-bottom: 8px; }
+      .masthead { padding: 12px 0 8px; }
+      .masthead .wrap { grid-template-columns: 1fr; gap: 6px; text-align: center; }
+      .masthead .issue, .masthead .tagline { text-align: center; font-size: 10px; }
+      .section { padding: 56px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .section-head .meta { text-align: left; }
+      .feature { padding: 56px 0; }
+      .pullquote { font-size: 18px; }
+    }
+    /* mobile */
+    @media (max-width: 560px) {
+      :root { --gutter: 18px; }
+      .grid { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; }
+      .issue-strip .issue-stats { grid-template-columns: 1fr 1fr; }
+      .issue-strip .item .v { font-size: 24px; }
+      .feat-name { font-size: 22px; }
+      .frontpage { padding: 20px 0 36px; }
+      .newsletter form { flex-direction: column; }
+      .newsletter button { padding: 14px 22px; }
+      .nav-bar { backdrop-filter: blur(12px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead newspaper -->
+  <header class="masthead">
+    <div class="wrap">
+      <div class="issue">No. <strong>001</strong> &nbsp;·&nbsp; May 29, 2026 &nbsp;·&nbsp; Limited collection</div>
+      <a href="#" class="nameplate" aria-label="ReGreen home">
+        <img src="../logo.png" alt="ReGreen" />
+      </a>
+      <div class="tagline">The slow fashion paper</div>
+    </div>
+  </header>
+
+  <!-- Sticky mini nav -->
+  <div class="nav-bar">
+    <div class="wrap">
+      <a href="#" class="logo-mini" aria-label="ReGreen home">
+        <img src="../logo.png" alt="ReGreen" />
+      </a>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#drop" class="active">Drop 001</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <a href="#account">Account</a>
+        <a href="#cart">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRONT PAGE / HERO -->
+  <section class="frontpage" id="drop">
+    <div class="wrap">
+
+      <!-- Col 1 — Main story -->
+      <div class="col">
+        <span class="kicker">Cover story · The waste problem</span>
+        <h1>A truckload of clothes is buried or burned <em>every second</em> of every day.</h1>
+        <p class="lede">The fashion industry is the second most polluting on Earth. Each year it produces 92 million tons of textile waste — most of it ends up in landfills, oceans, and incinerators. ReGreen launches today with one simple refusal: we will not add to the pile. No overproduction, no restocking, no deadstock. We design slower, sew in Italy, ship in paper. The only sustainable wardrobe is the one that doesn&rsquo;t end up in the bin.</p>
+        <div class="cta-row">
+          <a class="btn" href="#shop">Shop the antidote →</a>
+          <a class="btn-link" href="#manifesto">Read the full manifesto</a>
+        </div>
+        <div class="byline"><strong>By the editors</strong> &nbsp;·&nbsp; Filed under: Fast fashion · Textile waste · Slow fashion</div>
+      </div>
+
+      <div class="vrule"></div>
+
+      <!-- Col 2 — Data sidebar -->
+      <div class="col">
+        <div class="sidebar-title">By the numbers</div>
+        <div class="data-list">
+          <div class="data-item">
+            <div class="num">92M</div>
+            <div class="lbl">tons of clothes thrown away every year worldwide.</div>
+            <div class="src">UNEP, 2024</div>
+          </div>
+          <div class="data-item">
+            <div class="num">10%</div>
+            <div class="lbl">of global CO₂ emissions come from the fashion industry.</div>
+            <div class="src">UN Environment</div>
+          </div>
+          <div class="data-item">
+            <div class="num">35%</div>
+            <div class="lbl">of microplastics in the oceans come from synthetic textiles.</div>
+            <div class="src">IUCN report</div>
+          </div>
+        </div>
+        <div class="pullquote">We refuse to add to the pile.<span class="pullquote-attr">— ReGreen Manifesto</span></div>
+      </div>
+
+      <div class="vrule"></div>
+
+      <!-- Col 3 — Featured product -->
+      <div class="col">
+        <span class="feat-tag">In stores · today</span>
+        <a href="#product-jersey" style="display:block">
+          <div class="feat-img">
+            <span class="label">Jersey · Drop 001</span>
+            <span class="placeholder">Cover photo · jersey on model · 4:5</span>
+          </div>
+        </a>
+        <h3 class="feat-name">Jersey <em>— Drop 001</em></h3>
+        <div class="feat-meta">
+          <span>Recycled polyester · Oversized</span>
+          <strong>€65</strong>
+        </div>
+        <span class="feat-stock">● 16 of 30 left</span>
+        <a class="feat-cta" href="#product-jersey">Shop this piece →</a>
+
+        <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);">
+          Also in this drop
+        </div>
+        <div style="display: flex; gap: 14px; margin-top: 12px;">
+          <a href="#product-tee-black" style="flex:1;">
+            <div style="aspect-ratio: 1/1; background: #1A1A1A; position: relative;">
+              <span style="position:absolute;top:6px;left:6px;background:var(--bg-cream);color:var(--ink);padding:3px 7px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;">Tee €45</span>
+            </div>
+          </a>
+          <a href="#product-shorts-military" style="flex:1;">
+            <div style="aspect-ratio: 1/1; background: #4A5D3A; position: relative;">
+              <span style="position:absolute;top:6px;left:6px;background:var(--bg-cream);color:var(--ink);padding:3px 7px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;">Shorts €55</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Issue strip — environmental data with CTA -->
+  <div class="issue-strip">
+    <div class="wrap">
+      <div class="issue-stats">
+        <div class="item"><span class="v">92M</span><span class="l">tons of fashion waste / year</span></div>
+        <div class="item"><span class="v">10%</span><span class="l">of global CO₂ emissions</span></div>
+        <div class="item"><span class="v">0</span><span class="l">plastic in our packaging</span></div>
+        <div class="item"><span class="v">100%</span><span class="l">organic cotton certified</span></div>
+      </div>
+      <a href="#shop" class="issue-cta">Shop drop 001 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <!-- Product grid -->
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Wear less. <em>Wear longer.</em></h2>
+        <div class="meta">Drop 001 &nbsp;·&nbsp; six pieces<br/>S — XL · organic cotton · oversized</div>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="#product-shorts-black">
+          <div class="card-media"><div class="swatch" style="--swatch:#1A1A1A;"></div><span class="card-badge">Shorts</span><span class="card-stock">35 left</span><span class="placeholder">Total Black · front · studio 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Pants · Limited</span>
+            <h3 class="name">Shorts <em>— Total Black</em></h3>
+            <div class="meta"><span>Organic cotton</span><span class="price">€55</span></div>
+            <div class="variants"><span class="dot" style="--c:#1A1A1A;"></span><span class="dot" style="--c:#314D6E;"></span><span class="dot" style="--c:#4A5D3A;"></span></div>
+          </div>
+        </a>
+        <a class="card" href="#product-shorts-denim">
+          <div class="card-media"><div class="swatch" style="--swatch:#314D6E;"></div><span class="card-badge">Shorts</span><span class="card-stock">42 left</span><span class="placeholder">Denim · front · studio 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Pants · Limited</span>
+            <h3 class="name">Shorts <em>— Denim</em></h3>
+            <div class="meta"><span>Organic cotton</span><span class="price">€55</span></div>
+            <div class="variants"><span class="dot" style="--c:#1A1A1A;"></span><span class="dot" style="--c:#314D6E;"></span><span class="dot" style="--c:#4A5D3A;"></span></div>
+          </div>
+        </a>
+        <a class="card" href="#product-shorts-military">
+          <div class="card-media"><div class="swatch" style="--swatch:#4A5D3A;"></div><span class="card-badge">Shorts</span><span class="card-stock">28 left</span><span class="placeholder">Military · front · studio 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Pants · Limited</span>
+            <h3 class="name">Shorts <em>— Military</em></h3>
+            <div class="meta"><span>Organic cotton</span><span class="price">€55</span></div>
+            <div class="variants"><span class="dot" style="--c:#1A1A1A;"></span><span class="dot" style="--c:#314D6E;"></span><span class="dot" style="--c:#4A5D3A;"></span></div>
+          </div>
+        </a>
+        <a class="card" href="#product-tee-black">
+          <div class="card-media"><div class="swatch" style="--swatch:#1A1A1A;"></div><span class="card-badge">Tee</span><span class="card-stock">48 left</span><span class="placeholder">Black tee · flat lay 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Tops · Limited</span>
+            <h3 class="name">Tee <em>— Black</em></h3>
+            <div class="meta"><span>Organic cotton</span><span class="price">€45</span></div>
+            <div class="variants"><span class="dot" style="--c:#1A1A1A;"></span><span class="dot" style="--c:#FFFFFF; border-color:#bbb;"></span></div>
+          </div>
+        </a>
+        <a class="card" href="#product-tee-white">
+          <div class="card-media"><div class="swatch" style="--swatch:#F5F1E8;"></div><span class="card-badge">Tee</span><span class="card-stock">31 left</span><span class="placeholder">White tee · flat lay 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Tops · Limited</span>
+            <h3 class="name">Tee <em>— White</em></h3>
+            <div class="meta"><span>Organic cotton</span><span class="price">€45</span></div>
+            <div class="variants"><span class="dot" style="--c:#1A1A1A;"></span><span class="dot" style="--c:#FFFFFF; border-color:#bbb;"></span></div>
+          </div>
+        </a>
+        <a class="card" href="#product-jersey">
+          <div class="card-media"><div class="swatch" style="--swatch:#2C5F2D;"></div><span class="card-badge">Jersey</span><span class="card-stock">16 left</span><span class="placeholder">Drop 001 jersey · 3/4 view 1:1</span></div>
+          <div class="card-body">
+            <span class="cat">Knit · Limited</span>
+            <h3 class="name">Jersey <em>— Drop 001</em></h3>
+            <div class="meta"><span>Recycled polyester</span><span class="price">€65</span></div>
+            <div class="variants"><span class="dot" style="--c:#2C5F2D;"></span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature article — manifesto -->
+  <section class="feature" id="manifesto">
+    <div class="wrap">
+      <div class="label-col">
+        Editorial<br/>Issue 001
+      </div>
+      <div>
+        <h2>Why we refuse <em>to overproduce.</em></h2>
+        <p>The most sustainable garment is the one that already exists. The second most sustainable is the one that gets worn for years. The least sustainable is the one that ends up in deadstock, burned by a luxury brand to protect margins, or shipped to a landfill in Ghana six months after purchase.</p>
+        <p>ReGreen rejects the scale model. We don&rsquo;t guess demand and overproduce; <strong>we make small, finite drops, sell them, and stop.</strong> Every piece is GOTS-certified organic cotton or recycled polyester, sewn in Italy, shipped in a recycled cardboard box with paper tape. No plastic enters the supply chain after the cotton field.</p>
+        <p>If you wear a ReGreen tee for ten years, that&rsquo;s 50 fast-fashion tees that didn&rsquo;t need to be made. That&rsquo;s the math. That&rsquo;s the only math that matters.</p>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-cell">
+            <span class="num">01</span>
+            <h3>Organic cotton</h3>
+            <p>GOTS certified. No pesticides, low-water dyeing, traceable supply chain.</p>
+          </div>
+          <div class="manifesto-cell">
+            <span class="num">02</span>
+            <h3>Paper packaging</h3>
+            <p>Recycled box, paper tape, paper sticker. Zero plastic in the parcel.</p>
+          </div>
+          <div class="manifesto-cell">
+            <span class="num">03</span>
+            <h3>No deadstock</h3>
+            <p>We don&rsquo;t overproduce, we don&rsquo;t restock, we don&rsquo;t burn unsold inventory.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="contact">
+    <div class="wrap">
+      <div><h2>Subscribe to <em>slow fashion.</em></h2></div>
+      <div>
+        <label for="nl-email" style="display:block; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; color:var(--green-leaf); margin-bottom:12px;">Join the slow-fashion list</label>
+        <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed.'">
+          <input id="nl-email" name="email" type="email" placeholder="your-email@example.com" required autocomplete="email" />
+          <button type="submit">Join us</button>
+        </form>
+        <p class="micro">Max 4 emails a year — only when there&rsquo;s a new drop. No discount bait, no fake urgency. <a href="#" style="color:inherit; text-decoration:underline;">Privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="../logo.png" alt="ReGreen" style="height: 44px; width: auto; display: block; margin-bottom: 18px;" />
+          <p style="font-size:13px; max-width:300px; line-height:1.6; color: var(--ink-soft);">Sustainable streetwear in finite drops. Made in Italy. We ship in paper, not plastic.</p>
+        </div>
+        <div><h4>Shop</h4><ul><li><a href="#shop">Drop 001</a></li><li><a href="#shop">Shorts</a></li><li><a href="#shop">Tees</a></li><li><a href="#shop">Jersey</a></li></ul></div>
+        <div><h4>Info</h4><ul><li><a href="#">Manifesto</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Contact</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>ReGreen — VAT 000000000</span>
+        <span>Built by RM Global</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

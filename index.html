@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReGreen — Mockup review · Drop 001</title>
+  <meta name="description" content="Three hero direction variants for Drop 001 — sustainable streetwear mockup review." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png" />
+  <meta property="og:title" content="ReGreen — Mockup review" />
+  <meta property="og:description" content="Drop 001 mockup variants — pick the direction." />
+  <meta property="og:image" content="og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --bg-cream: #F5F1E8;
+      --bg-paper-2: #EFE9D9;
+      --ink: #1A1A1A;
+      --ink-soft: #2A2A2A;
+      --green-deep: #2C5F2D;
+      --green-leaf: #8BC34A;
+      --border-warm: rgb(217, 215, 208);
+      --font-display: "Anton", "Impact", sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --gutter: clamp(20px, 4vw, 56px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* topbar */
+    .topbar {
+      border-bottom: 1px solid var(--border-warm);
+      padding: 18px 0;
+    }
+    .topbar .wrap {
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .brand img { height: 32px; width: auto; }
+    .topbar-meta {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; color: var(--green-deep);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .topbar-meta::before {
+      content: ""; width: 8px; height: 8px;
+      background: var(--green-leaf); border-radius: 50%;
+    }
+
+    /* hero intro */
+    .intro {
+      padding: clamp(56px, 8vw, 100px) 0 clamp(40px, 6vw, 64px);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .intro-eyebrow {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; color: var(--green-deep);
+      margin-bottom: 24px;
+    }
+    .intro h1 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.92; letter-spacing: -0.01em;
+      text-transform: uppercase; margin: 0 0 24px;
+      max-width: 16ch;
+    }
+    .intro h1 span { color: var(--green-deep); }
+    .intro-lead {
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.55; max-width: 640px;
+      color: var(--ink-soft); margin: 0;
+    }
+    .intro-lead strong { color: var(--ink); font-weight: 700; }
+
+    /* variants grid */
+    .variants {
+      padding: clamp(48px, 6vw, 80px) 0 clamp(72px, 9vw, 120px);
+    }
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .variant {
+      background: white;
+      border: 1px solid var(--border-warm);
+      display: flex; flex-direction: column;
+      transition: transform 240ms ease, border-color 240ms ease;
+      text-decoration: none;
+    }
+    .variant:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+    .variant-preview {
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-warm);
+    }
+    /* preview compositions per variant */
+    .v1 .variant-preview { background: var(--bg-cream); }
+    .v1 .variant-preview::before {
+      content: "Drop 001 · live";
+      position: absolute; top: 24px; left: 24px;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; color: var(--green-deep);
+    }
+    .v1 .variant-preview::after {
+      content: "92M";
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -54%);
+      font-family: var(--font-display);
+      font-size: clamp(80px, 10vw, 140px);
+      color: var(--ink); letter-spacing: -0.02em; line-height: 1;
+    }
+
+    .v2 .variant-preview { background: var(--ink); color: var(--bg-cream); }
+    .v2 .variant-preview::before {
+      content: "1/sec  92M  10%";
+      position: absolute; top: 24px; left: 24px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--green-leaf); letter-spacing: 0.04em;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(245,241,232,0.2);
+    }
+    .v2 .variant-preview::after {
+      content: "Fashion is poisoning the planet.";
+      position: absolute;
+      left: 24px; right: 24px; bottom: 32px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.4vw, 28px);
+      line-height: 1.05;
+      color: var(--bg-cream); letter-spacing: 0.005em;
+      text-transform: uppercase;
+    }
+
+    .v3 .variant-preview { background: var(--bg-cream); position: relative; }
+    .v3 .variant-preview::before {
+      content: "No. 001  ·  May 29, 2026";
+      position: absolute; top: 24px; left: 0; right: 0;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      text-align: center; color: var(--ink-soft);
+      padding-bottom: 12px; border-bottom: 3px double var(--ink);
+      margin: 0 24px;
+    }
+    .v3 .variant-preview .v3-name {
+      position: absolute; top: 50px; left: 0; right: 0;
+      text-align: center;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(28px, 3.4vw, 40px);
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .v3 .variant-preview .v3-name em { font-style: italic; color: var(--green-deep); }
+    .v3 .variant-preview::after {
+      content: "A truckload of clothes is buried every second of every day.";
+      position: absolute;
+      left: 24px; right: 24px; bottom: 28px;
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.25;
+      color: var(--ink); text-align: left;
+    }
+
+    .variant-body {
+      padding: 24px 26px 28px;
+      display: flex; flex-direction: column;
+      flex-grow: 1; gap: 14px;
+    }
+    .variant-tag {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 700; color: var(--green-deep);
+    }
+    .variant h2 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 32px; line-height: 0.95;
+      letter-spacing: 0.005em; text-transform: uppercase; margin: 0;
+    }
+    .variant-desc {
+      font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+      margin: 0; flex-grow: 1;
+    }
+    .variant-cta {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 18px;
+      background: var(--ink); color: var(--bg-cream);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: background 180ms ease;
+      margin-top: 8px;
+    }
+    .variant:hover .variant-cta { background: var(--green-deep); }
+    .variant-cta::after { content: "→"; }
+
+    /* footer */
+    .foot {
+      padding: 32px 0;
+      border-top: 1px solid var(--border-warm);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .foot .wrap {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* a11y */
+    a:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .variants-grid { grid-template-columns: 1fr; gap: 20px; }
+      .variant-preview { aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 560px) {
+      .topbar .wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .foot .wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a href="#" class="brand" aria-label="ReGreen">
+        <img src="logo.png" alt="ReGreen" />
+      </a>
+      <span class="topbar-meta">Mockup review · Drop 001</span>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <div class="intro-eyebrow">Three hero directions · Pick one</div>
+      <h1>Drop 001.<br/><span>Pick the voice.</span></h1>
+      <p class="intro-lead">
+        Three different ways to open the ReGreen storefront — same brand, same drop, different <strong>tone</strong> above the fold.
+        Click into each variant, scroll to the bottom, then reply with your pick (or comments).
+      </p>
+    </div>
+  </section>
+
+  <section class="variants">
+    <div class="wrap">
+      <div class="variants-grid">
+
+        <a class="variant v1" href="variants/v1.html" target="_blank" rel="noopener">
+          <div class="variant-preview" aria-hidden="true"></div>
+          <div class="variant-body">
+            <span class="variant-tag">Variant 1 · Manifesto-led</span>
+            <h2>Statement first.</h2>
+            <p class="variant-desc">A single, oversized data point sets the tone (92M tonnes/year). Minimal text, generous whitespace, one clear CTA. Editorial-clean, brand-forward.</p>
+            <span class="variant-cta">Open V1</span>
+          </div>
+        </a>
+
+        <a class="variant v2" href="variants/v2.html" target="_blank" rel="noopener">
+          <div class="variant-preview" aria-hidden="true"></div>
+          <div class="variant-body">
+            <span class="variant-tag">Variant 2 · Activist cinematic</span>
+            <h2>Dark · Polemic.</h2>
+            <p class="variant-desc">Full-bleed dark hero. Stat row with 3 sourced data points. Polemic headline with stamp emphasis. High-contrast, urgent, manifesto-energy.</p>
+            <span class="variant-cta">Open V2</span>
+          </div>
+        </a>
+
+        <a class="variant v3" href="variants/v3.html" target="_blank" rel="noopener">
+          <div class="variant-preview" aria-hidden="true">
+            <span class="v3-name">Re<em>Green</em></span>
+          </div>
+          <div class="variant-body">
+            <span class="variant-tag">Variant 3 · Editorial newspaper</span>
+            <h2>Front page.</h2>
+            <p class="variant-desc">Newspaper-style 3-column front page. Cover story, data sidebar, featured product. Drop-cap, justified body, journalistic credibility for slow-fashion message.</p>
+            <span class="variant-cta">Open V3</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>ReGreen — Drop 001 mockup</span>
+      <span>Built by RM Global</span>
+    </div>
+  </footer>
+
+</body>
+</html>
